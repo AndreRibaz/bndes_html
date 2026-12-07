@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operações não automáticas do BNDES, 2002–2026: análise exploratória</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#F6F8FA;--card:#fff;--ink:#13222D;--muted:#566673;--rule:#DDE3E8;--soft:#EAF0F4;--azul:#003B5C;--laranja:#F15A22;--verde:#00A99D;--cinza:#D9D9D9;
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px);height:auto}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--card);border-bottom:1px solid var(--rule)}
+nav{max-width:1040px;margin:0 auto;padding:0 20px;display:flex;gap:22px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none;font-size:15px;padding:14px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--azul);outline:none}
+main{max-width:1040px;margin:0 auto;padding:0 20px 64px}
+section{padding-top:56px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,46px);max-width:20ch;letter-spacing:-.01em}
+h2{font-size:28px;margin-bottom:6px}
+h3{font-size:19px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+.dek{font-family:var(--serif);font-size:clamp(19px,2.4vw,23px);line-height:1.45;color:var(--muted);max-width:56ch;margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:36px;border-top:2px solid var(--azul);border-bottom:1px solid var(--rule)}
+.kpi{padding:18px 18px 16px 0}
+.kpi b{display:block;font:600 clamp(26px,3.4vw,34px)/1.1 var(--serif)}
+.kpi span{font-size:14px;color:var(--muted)}
+ul.find{padding:0;margin:20px 0 0;list-style:none;max-width:72ch}
+ul.find li{padding:12px 0;border-top:1px solid var(--rule)}
+.note{background:var(--soft);border-left:4px solid var(--verde);padding:14px 18px;margin:24px 0;max-width:72ch;font-size:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+figure{margin:24px 0 0;background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:18px 18px 14px}
+figcaption{font-size:14px;color:var(--muted);margin-bottom:10px}
+figcaption b{color:var(--ink)}
+.ch{position:relative;height:320px}.ch.s{height:260px}
+.read{font-size:15px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rule);color:var(--ink)}
+.tog{display:inline-flex;border:1px solid var(--rule);border-radius:5px;overflow:hidden;margin-bottom:10px}
+.tog button{font:inherit;font-size:14px;background:none;color:var(--muted);border:0;padding:6px 12px;cursor:pointer}
+.tog button[aria-pressed="true"]{background:var(--azul);color:#fff}
+.tog button:focus-visible{outline:2px solid var(--laranja);outline-offset:-2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;margin:20px 0 0;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+.stats div{padding:12px 14px;border-right:1px solid var(--rule)}
+.stats dt{font-size:13px;color:var(--muted)}.stats dd{margin:0;font:600 19px var(--serif)}
+.tw{overflow-x:auto;margin-top:16px;background:var(--card);border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:var(--soft)}tr:last-child td{border:0}
+.num{text-align:right!important;font-variant-numeric:tabular-nums}.tcap{font-size:14px;color:var(--muted);margin:26px 0 -6px}.ctx2{min-width:520px}.ctx{min-width:960px}.ctx td:first-child{white-space:nowrap}.src a{display:block;margin-bottom:4px;color:var(--azul);text-underline-offset:2px}
+.two{columns:2 300px;column-gap:40px;padding:0;list-style:none;margin:16px 0 0}
+.two li{break-inside:avoid;padding:8px 0;border-top:1px solid var(--rule)}
+.tog{max-width:100%;overflow-x:auto}.mtx{min-width:520px}.mtx td{text-align:center;font-weight:600;font-variant-numeric:tabular-nums;border-left:1px solid var(--card)}.mtx thead th:not(:first-child){text-align:center}.mtx tbody th{white-space:nowrap}
+footer{max-width:1040px;margin:0 auto;padding:24px 20px 40px;font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<header><nav aria-label="Seções">
+<a href="#resumo">Resumo</a><a href="#distribuicao">Distribuição</a><a href="#setores">Setores e regiões</a><a href="#perfil">Perfil</a>
+</nav></header>
+<main>
+<section id="resumo">
+<h1>Muitos contratos “pequenos”, poucos gigantes</h1>
+<p class="dek">Análise exploratória de 23.483 operações não automáticas do BNDES contratadas entre 2002 e 2026. A média (R$ 52,3 mi) é 5,5 vezes a mediana (R$ 9,46 mi): o contrato típico é modesto, mas poucos contratos comandam o volume.</p>
+<div class="kpis">
+<div class="kpi"><b>23.483</b><span>contratos</span></div>
+<div class="kpi"><b>R$ 1,23 tri</b><span>valor total contratado</span></div>
+<div class="kpi"><b>R$ 9,46 mi</b><span>mediana por contrato</span></div>
+<div class="kpi"><b>R$ 52,3 mi</b><span>média por contrato</span></div>
+<div class="kpi"><b>170</b><span>contratos acima de R$ 1 bi (0,72%)</span></div>
+</div>
+<ul class="find">
+<li><b>Valor muito assimétrico.</b> Assimetria de 17,38 e curtose de 506,37: a cauda direita domina a distribuição.</li>
+<li><b>Série em três fases.</b> Expansão até o pico de R$ 129,5 bi em 2012, retração até 291 contratos em 2019 e recuperação em 2024–2025.</li>
+<li><b>Infraestrutura lidera.</b> Cerca de 60% do volume, com energia elétrica em ≈ R$ 340 bi; o Sudeste concentra ≈ 37% do total.</li>
+<li><b>Vocações regionais distintas.</b> 64,0% dos contratos do Nordeste são de infraestrutura; 49,9% dos do Centro-Oeste, de indústria. O Sudeste é o mais diversificado (38,1% indústria, 36,6% infraestrutura e 22,1% comércio/serviços) e concentra de 36,3% a 45,5% dos contratos de cada setor.</li>
+</ul>
+<div class="note"><b>Como ler.</b> A base reúne apenas operações não automáticas (grandes projetos), e não todo o crédito do BNDES. Os valores são contratados, não desembolsados, e parecem estar a preços correntes. O símbolo “≈” corresponde a “aproximadamente”.</div>
+</section>
+
+<section id="distribuicao">
+<h2>Distribuição do valor contratado</h2>
+<p>Metade dos contratos tem até R$ 9,5 mi e 90,5% têm até R$ 100 mi, mas o maior chega a R$ 9,89 bi. A escala logarítmica foi necessária para enxergar a base.</p>
+<div class="grid2">
+<figure><figcaption><b>Figura 1.</b> Contratos por faixa de valor (% da base)</figcaption><div class="ch"><canvas id="c1" role="img" aria-label="Percentual de contratos por faixa de valor"></canvas></div>
+<p class="read">As faixas de R$ 1–10 mi e R$ 10–100 mi reúnem 75,1% dos contratos. A faixa de R$ 100 mi a R$ 1 bi (≈ 8,7%) é derivada por diferença.</p></figure>
+<figure><figcaption><b>Figura 2.</b> Percentis, média e máximo (R$ mi, escala log)</figcaption><div class="ch"><canvas id="c2" role="img" aria-label="Percentis do valor contratado em escala logarítmica"></canvas></div>
+<p class="read">A média fica entre o terceiro quartil e o P90: é puxada por poucos contratos e não descreve o contrato típico.</p></figure>
+</div>
+<dl class="stats">
+<div><dt>Desvio-padrão</dt><dd>R$ 217,7 mi</dd></div><div><dt>Coef. de variação</dt><dd>≈ 4,2</dd></div><div><dt>Intervalo interquartil</dt><dd>R$ 30,4 mi</dd></div><div><dt>P99</dt><dd>R$ 806 mi</dd></div><div><dt>Outliers (regra IQR)</dt><dd>2.848 (12,13%)</dd></div>
+</dl>
+<p class="read" style="border:0">Os 12,13% sinalizados pela regra do IQR decorrem da assimetria, não de erro: em uma base de grandes projetos, os valores extremos fazem parte da população. Devem ser analisados por faixa, não removidos.</p>
+</section>
+
+<section id="setores">
+<h2>Setores, subsetores e regiões</h2>
+<p>Infraestrutura concentra o volume, e o Sudeste lidera em todos os setores. O território, porém, não é homogêneo.</p>
+<div class="grid2">
+<figure><figcaption><b>Figura 3.</b> Volume contratado por setor (R$ bi, ≈)</figcaption><div class="ch s"><canvas id="c4" role="img" aria-label="Volume por setor"></canvas></div>
+<p class="read">Infraestrutura soma ≈ 60% do total; Agropecuária, cerca de R$ 20 bi em 24 anos.</p></figure>
+<figure><figcaption><b>Figura 4.</b> Subsetores por volume contratado (R$ bi, ≈)</figcaption><div class="tog" role="group" aria-label="Setor"><button id="s1" aria-pressed="true">Infraestrutura</button><button id="s2" aria-pressed="false">Indústria</button></div><div class="ch s" style="height:320px"><canvas id="c5" role="img" aria-label="Subsetores por volume"></canvas></div>
+<p class="read" id="r5"></p></figure>
+</div>
+<figure><figcaption><b>Figura 5.</b> Especialização regional: % dos contratos da região no setor</figcaption><div class="ch s"><canvas id="c6" role="img" aria-label="Especialização regional"></canvas></div>
+<p class="read">Pela leitura por coluna, o Sudeste reúne 36% a 46% dos contratos de todos os setores, e o Nordeste só ganha peso em infraestrutura (23,2%, contra 7,5% a 10,6% nos demais). Dentro de cinco subsetores comparados, Energia Elétrica tem 66,4% no Nordeste.</p></figure>
+<h3>Matriz setor × região</h3>
+<p>Quatro leituras da mesma base de contratos. Alterne a visão para ver o perfil de cada região, a distribuição geográfica de cada setor, o detalhe por subsetor e o volume financeiro.</p>
+<figure><figcaption><b>Figura 6.</b> <span id="mxh"></span></figcaption>
+<div class="tog" role="group" aria-label="Visão da matriz"><button id="m1" aria-pressed="true">Perfil da região</button><button id="m2" aria-pressed="false">Distribuição do setor</button><button id="m3" aria-pressed="false">Subsetores</button><button id="m4" aria-pressed="false">Volume</button></div>
+<div class="tw" id="mxt" style="margin-top:0"></div>
+<ul class="two" id="mxr"></ul>
+<p class="read">Cor mais escura indica valor maior. O rótulo “Inscrição Estadual” foi lido como “Interestadual”, a confirmar no dicionário de dados.</p></figure>
+</section>
+
+<section id="perfil">
+<h2>Perfil dos clientes</h2>
+<ul class="two">
+<li><b>Porte grande:</b> ≈ 80% dos contratos (≈ 19 mil).</li>
+<li><b>Natureza privada:</b> ≈ 91% (≈ 21,5 mil).</li>
+<li><b>São Paulo:</b> ≈ 23% dos contratos (≈ 5,4 mil), seguido por IE, RJ, MG, RS, SC e PR.</li>
+<li><b>Interestadual (“IE”):</b> 2ª categoria em volume (≈ 19%).</li>
+<li><b>Região, por volume:</b> Sudeste ≈ 37% (≈ R$ 455 bi), Interestadual ≈ 19%, Nordeste ≈ 15%, Sul ≈ 12%, Centro-Oeste ≈ 9% e Norte ≈ 8%.</li>
+<li><b>Subsetor mais frequente:</b> Eletricidade e Gás (22,25%).</li>
+<li><b>Concentração por subsetor:</b> os dez subsetores com mais contratos reúnem 63,1% de todos os contratos da base.</li>
+</ul>
+<p style="margin-top:14px">O predomínio de clientes grandes e privados é esperado dado o escopo da base. A concentração por cliente ainda não foi explorada.</p>
+</section>
+
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id),cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let charts=[];
+const pt=n=>n.toLocaleString("pt-BR");
+function mk(id,cfg){charts.push(new Chart($(id),cfg))}
+function build(){
+charts.forEach(c=>c.destroy());charts=[];
+const A=cv("--azul"),L=cv("--laranja"),V=cv("--verde"),G=cv("--cinza"),T=cv("--muted"),R=cv("--rule");
+Chart.defaults.font.family=cv("--sans");Chart.defaults.font.size=13;Chart.defaults.color=T;
+const o={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}};
+const grid={color:R},nog={display:false};
+const ttl=t=>({display:true,text:t});
+mk("c1",{type:"bar",data:{labels:[["até 0,1 mi","1,7%"],["0,1–1 mi","13,7%"],["1–10 mi","35,6%"],["10–100 mi","39,6%"],["100 mi–1 bi","≈ 8,7%"],["> 1 bi","0,72%"]],
+datasets:[{data:[1.7,13.7,35.6,39.6,8.7,0.72],backgroundColor:[A,A,A,A,L,L]}]},
+options:{...o,scales:{y:{grid,title:ttl("% dos contratos"),beginAtZero:true},x:{grid:nog}},plugins:{legend:nog,tooltip:{callbacks:{label:c=>pt(c.parsed.y)+"% dos contratos"}}}}});
+const pl=["P25 (2,19)","P50 (9,46)","P75 (32,6)","Média (52,3)","P90 (95,1)","P99 (806)","Máximo (9.890)"],pv=[2.19,9.46,32.6,52.3,95.1,806,9890];
+mk("c2",{type:"bar",data:{labels:pl,datasets:[{data:pv,backgroundColor:pv.map((_,i)=>i==3?L:A)}]},
+options:{...o,indexAxis:"y",scales:{x:{type:"logarithmic",min:1,grid,title:ttl("R$ milhões (escala log)"),ticks:{callback:v=>[1,10,100,1000,10000].includes(v)?pt(v):""}},y:{grid:nog}},plugins:{legend:nog,tooltip:{callbacks:{label:c=>"R$ "+pt(c.parsed.x)+" mi"}}}}});
+const hb=(id,l,d,c,t)=>mk(id,{type:"bar",data:{labels:l,datasets:[{data:d,backgroundColor:c}]},options:{...o,indexAxis:"y",scales:{x:{grid,title:ttl(t),beginAtZero:true},y:{grid:nog}}}});
+hb("c4",["Infraestrutura","Indústria","Comércio e Serviços","Agropecuária"],[730,290,175,20],[A,A,A,A],"R$ bilhões");
+const SB={infra:[["Energia elétrica","Ativ. aux. de transportes","Outros transportes","Construção","Telecomunicações","Serv. de utilidade pública","Transp. ferroviário","Transp. rodoviário"],[340,130,88,57,43,43,35,4],A,"Energia elétrica (≈ R$ 340 bi) responde por ≈ 46% do setor, seguida por atividades auxiliares de transportes e outros transportes. O transporte rodoviário quase não aparece."],ind:[["Química e petroquímica","Alimento e bebida","Material de transporte","Extrativa","Celulose e papel","Metalurgia e produtos","Outras","Mecânica","Têxtil e vestuário"],[87,39,36,36,35,29,14,11.5,4],V,"Química e petroquímica (≈ R$ 87 bi) lidera, com mais que o dobro de Alimento e bebida. Extrativa é dominada por contratos acima de R$ 1 bi; Alimento e bebida não tem contratos bilionários."]};
+const sb=SB[sub];hb("c5",sb[0],sb[1],sb[2],"R$ bilhões");$("r5").textContent=sb[3];
+mk("c6",{type:"bar",data:{labels:["Nordeste: infraestrutura","Norte: infraestrutura","Centro-Oeste: indústria"],datasets:[
+{label:"Região",data:[64.0,53.4,49.9],backgroundColor:A},{label:"Brasil (≈)",data:[40,40,35],backgroundColor:G}]},
+options:{...o,plugins:{legend:{display:true,position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+c.parsed.y.toLocaleString("pt-BR")+"%"}}},scales:{y:{grid,beginAtZero:true,max:80,title:ttl("% dos contratos"),ticks:{callback:v=>v+"%"}},x:{grid:nog}}},plugins:[{id:"vl",afterDatasetsDraw(ch){const x=ch.ctx;x.save();x.font="600 13px "+cv("--sans");x.fillStyle=cv("--ink");x.textAlign="center";ch.data.datasets.forEach((d,i)=>ch.getDatasetMeta(i).data.forEach((b,j)=>{const v=d.data[j];x.fillText(v.toLocaleString("pt-BR",{minimumFractionDigits:Number.isInteger(v)?0:1})+"%",b.x,b.y-6)}));x.restore()}}]});
+}
+let sub="infra";
+function setSub(k){sub=k;$("s1").setAttribute("aria-pressed",k=="infra");$("s2").setAttribute("aria-pressed",k=="ind");build()}
+$("s1").onclick=()=>setSub("infra");$("s2").onclick=()=>setSub("ind");
+const P=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})+"%",RG=["Interestadual (“IE”)","Centro-Oeste","Nordeste","Norte","Sudeste","Sul"];
+const MX={
+ m1:{t:"Perfil setorial de cada região: % dos contratos da região em cada setor (linhas somam 100%)",c:["Agropecuária","Comércio/Serviços","Indústria","Infraestrutura"],r:RG,d:[[6.2,29.0,36.6,28.1],[5.4,12.4,49.9,32.2],[1.9,14.7,19.5,64.0],[5.6,24.6,16.4,53.4],[3.2,22.1,38.1,36.6],[3.7,18.7,37.4,40.2]],f:[P,P,P,P],x:["<b>Nordeste (64,0%) e Norte (53,4%)</b> são as regiões mais voltadas à infraestrutura; no Sul são 40,2% e no Sudeste, 36,6%.","<b>Centro-Oeste</b> é a única região em que a indústria (49,9%) é o maior setor.","<b>Comércio/Serviços</b> pesa mais na Interestadual (29,0%) e no Norte (24,6%) que no Nordeste (14,7%).","<b>Agropecuária</b> tem peso pequeno em todas as regiões (1,9% a 6,2%)."]},
+ m2:{t:"Distribuição geográfica de cada setor: % dos contratos do setor em cada região (colunas somam 100%)",c:["Agropecuária","Comércio/Serviços","Indústria","Infraestrutura"],r:RG,d:[[18.4,15.6,11.5,7.6],[11.5,4.8,11.3,6.3],[7.5,10.6,8.2,23.2],[6.2,5.0,1.9,5.4],[36.3,45.4,45.5,37.6],[20.1,18.6,21.6,20.0]],f:[P,P,P,P],x:["<b>Sudeste</b> concentra de 36,3% a 45,5% dos contratos de todos os setores, com mais peso em Indústria e Comércio/Serviços.","<b>Nordeste</b> só ganha peso em infraestrutura (23,2%, contra 7,5% a 10,6% nos demais setores).","<b>Sul</b> é estável entre os setores (18,6% a 21,6%).","<b>Norte</b> tem a menor fatia em três dos quatro setores (1,9% a 6,2%)."]},
+ m3:{t:"Subsetores por região: % dos contratos da região nos cinco subsetores comparados (linhas somam 100% apenas dentro deste subconjunto)",c:["Alimento e bebida","Comércio e serviços","Energia elétrica","Outros transportes","Química e petroquímica"],r:RG,d:[[13.0,48.5,21.1,3.6,13.8],[21.8,16.5,28.5,0.1,33.2],[5.5,18.6,66.4,2.5,7.1],[1.0,32.9,42.5,20.0,3.6],[11.5,35.2,22.7,14.2,16.4],[18.0,29.7,28.2,17.4,6.6]],f:[P,P,P,P,P],x:["<b>Nordeste:</b> 66,4% em energia elétrica, a maior concentração da matriz.","<b>Norte:</b> energia elétrica (42,5%) e comércio e serviços (32,9%); 20,0% em outros transportes, o maior peso entre as regiões.","<b>Centro-Oeste:</b> química e petroquímica (33,2%) e energia (28,5%); quase nenhum contrato em outros transportes (0,1%).","<b>Interestadual:</b> 48,5% em comércio e serviços."]},
+ m4:{t:"Volume contratado por região (R$ bi, ≈) e participação no volume total",c:["Volume (R$ bi, ≈)","% do volume (≈)"],r:["Sudeste","Interestadual (“IE”)","Nordeste","Sul","Centro-Oeste","Norte"],d:[[455,37],[233,19],[190,15],[150,12],[110,9],[95,8]],cm:1,f:[v=>"R$ "+v+" bi",v=>v+"%"],x:["<b>Sudeste e Interestadual</b> somam mais da metade do volume (≈ 56%).","<b>Nordeste</b> (≈ R$ 190 bi) supera o Sul (≈ R$ 150 bi), o Centro-Oeste (≈ R$ 110 bi) e o Norte (≈ R$ 95 bi).","Em todas as regiões, os contratos acima de R$ 100 mi dominam o volume."]}
+};
+function mx(k){const m=MX[k],g=Math.max(...m.d.flat());
+let h="<table class=\"mtx\"><thead><tr><th></th>"+m.c.map(c=>"<th>"+c+"</th>").join("")+"</tr></thead><tbody>";
+m.d.forEach((r,i)=>{h+="<tr><th scope=\"row\">"+m.r[i]+"</th>"+r.map((v,j)=>{const mm=m.cm?Math.max(...m.d.map(z=>z[j])):g,p=Math.round(v/mm*90);return "<td style=\"background:color-mix(in srgb,var(--azul) "+p+"%,var(--card));color:"+(p>65?"#fff":"var(--ink)")+"\">"+m.f[j](v)+"</td>"}).join("")+"</tr>"});
+$("mxt").innerHTML=h+"</tbody></table>";$("mxh").textContent=m.t;$("mxr").innerHTML=m.x.map(s=>"<li>"+s+"</li>").join("");
+Object.keys(MX).forEach(z=>$(z).setAttribute("aria-pressed",z==k))}
+Object.keys(MX).forEach(z=>$(z).onclick=()=>mx(z));mx("m1");
+
+build();
+</script>
+</body>
+</html>
